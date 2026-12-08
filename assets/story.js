@@ -53,6 +53,76 @@
     if (!reduce) confetti(card.getBoundingClientRect());
   });
 
+  /* 项目：包裹，划开胶带才看得到里面 */
+  document.documentElement.classList.add('pjs');
+  const parcels = [...document.querySelectorAll('.parcel')];
+  const allBtn = $('.unbox-all');
+  let saidOpen = false;
+  function setParcel(card, open, quiet) {
+    const b = $('.unbox', card);
+    if (open === card.classList.contains('open')) return;
+    b.setAttribute('aria-expanded', open);
+    $('.unbox-txt', b).textContent = open ? '↑ 合上' : '✂ 沿虚线拆开';
+    if (open) {
+      card.classList.add('opening');
+      setTimeout(() => { card.classList.remove('opening'); card.classList.add('open'); }, reduce ? 0 : 420);
+      const snd = (window.SPF || {}).snd;
+      if (!quiet && snd) snd.pop();
+      if (!quiet && !saidOpen && window.SPF && window.SPF.buddySay) { saidOpen = true; window.SPF.buddySay('里面都是我自己做的 📦'); }
+    } else card.classList.remove('open', 'opening');
+    syncAll();
+  }
+  function syncAll() {
+    if (!allBtn) return;
+    const n = parcels.filter(c => c.classList.contains('open') || c.classList.contains('opening')).length;
+    allBtn.textContent = n === parcels.length ? '全部合上' : '全部拆开';
+    const left = parcels.length - n, msg = $('.parcel-bar span');
+    if (msg) msg.textContent = left ? `${left} 个包裹待拆，都是我自己做的` : '都拆开了，慢慢看';
+  }
+  parcels.forEach(c => $('.unbox', c).addEventListener('click', () => setParcel(c, !c.classList.contains('open') && !c.classList.contains('opening'))));
+  if (allBtn) allBtn.addEventListener('click', () => {
+    const openAll = allBtn.textContent === '全部拆开';
+    parcels.forEach((c, i) => setTimeout(() => setParcel(c, openAll, i > 0), openAll ? i * 220 : 0));
+  });
+  // 按岗位看：相关的包裹自动拆开
+  const openHits = () => parcels.forEach((c, i) => { if (c.classList.contains('hit')) setTimeout(() => setParcel(c, true, true), i * 180); });
+  openHits();
+  addEventListener('spf:role', openHits);
+
+  /* 小人按岗位换装：像素配件叠在小人身上 */
+  const P = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  const K = '#1d1a16';
+  const outline = rows => rows.map(([x, y, w, h]) => P(x - 5, y - 5, w + 10, h + 10, K)).join('');
+  const paint = (rows, f) => rows.map(([x, y, w, h]) => P(x, y, w, h, f)).join('');
+  const helmet = [[84, 32, 52, 6], [70, 38, 80, 6], [60, 44, 100, 6], [56, 50, 108, 28]];
+  const brim = [[46, 78, 128, 8]];
+  const kit = {
+    fde: outline(helmet) + outline(brim) + paint(helmet, '#f4c20d') + paint(brim, '#e0ad00') + P(106, 32, 8, 46, '#e0ad00') + P(76, 46, 14, 6, '#fff6c8'),
+    dev: P(76, 22, 68, 7, K) + P(64, 29, 14, 7, K) + P(142, 29, 14, 7, K) + P(57, 36, 9, 58, K) + P(154, 36, 9, 58, K)
+       + P(50, 90, 24, 40, K) + P(146, 90, 24, 40, K) + P(54, 94, 16, 32, '#d23a2f') + P(150, 94, 16, 32, '#d23a2f') + P(56, 97, 4, 10, '#ff8a7a') + P(152, 97, 4, 10, '#ff8a7a'),
+    sol: P(141, 180, 18, 5, K) + P(141, 180, 4, 12, K) + P(155, 180, 4, 12, K)
+       + P(124, 190, 52, 34, K) + P(129, 195, 42, 24, '#8a5a2b') + P(129, 203, 42, 3, '#6b4320') + P(146, 199, 8, 8, '#f4c20d'),
+    pm: `<g transform="rotate(-12 74 52)">${P(58, 38, 30, 28, K)}${P(61, 41, 24, 22, '#ffe066')}${P(65, 48, 16, 3, '#b89b2a')}${P(65, 54, 11, 3, '#b89b2a')}</g>`
+      + `<g transform="rotate(9 132 158)">${P(117, 144, 30, 28, K)}${P(120, 147, 24, 22, '#ff9fb4')}${P(124, 154, 16, 3, '#c0566c')}${P(124, 160, 10, 3, '#c0566c')}</g>`
+      + `<g transform="rotate(-6 94 166)">${P(80, 154, 26, 24, K)}${P(83, 157, 20, 18, '#9fd8ff')}${P(86, 163, 12, 3, '#4d7cff')}</g>`,
+    ec: P(66, 158, 88, 58, K) + P(71, 163, 78, 48, '#c9a26b') + P(71, 163, 78, 6, '#b48a52') + P(104, 163, 12, 48, '#f4c20d')
+      + P(78, 188, 20, 16, '#fffdf6') + P(81, 192, 14, 2, K) + P(81, 197, 10, 2, K),
+  };
+  const svg = '<svg class="outfit" viewBox="0 0 220 250" shape-rendering="crispEdges" aria-hidden="true">'
+    + Object.entries(kit).map(([k, v]) => `<g class="o-${k}">${v}</g>`).join('') + '</svg>';
+  const dress = node => { if (node && !node.querySelector('.outfit')) node.insertAdjacentHTML('beforeend', svg); };
+  if (rn) dress(rn);
+  new MutationObserver(() => dress(document.querySelector('.buddy .rn'))).observe(document.body, { childList: true });
+  const lines = {
+    all: '换回日常装 👔', sol: '拎上公文包，去见客户 💼', fde: '戴好安全帽，下现场交付 ⛑️',
+    dev: '戴上耳机，开始写代码 🎧', pm: '贴满便利贴，开始理需求 📝', ec: '抱上货，准备上新 📦',
+  };
+  addEventListener('spf:role', e => {
+    const b = document.querySelector('.buddy .rn');
+    if (b && !reduce) { b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); }
+    if (window.SPF && window.SPF.buddySay) window.SPF.buddySay(lines[e.detail] || lines.all);
+  });
+
   function confetti(rect) {
     const colors = ['#f4c20d', '#d23a2f', '#1d1a16', '#fffdf6', '#c9a26b', '#4d7cff'];
     const ox = rect.left + rect.width / 2, oy = rect.top + 30;

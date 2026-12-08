@@ -415,7 +415,14 @@
     wrap.append(bub, r.el, x); document.body.appendChild(wrap);
     let cur = 0, busy = null, bubT = null, lineI = 0;
     const home = () => innerWidth - r.w - 14;
-    const say = (t, ms = 2200) => { clearTimeout(bubT); bub.textContent = t; bub.classList.add('on'); bubT = setTimeout(() => bub.classList.remove('on'), ms); };
+    const say = (t, ms = 2200) => {
+      clearTimeout(bubT); bub.textContent = t; bub.classList.add('on');
+      // 小人站在屏幕边上时，把气泡往里挪，箭头仍指着小人
+      const box = wrap.getBoundingClientRect(), c = box.left + box.width / 2, half = bub.offsetWidth / 2;
+      const shift = Math.min(0, innerWidth - 10 - (c + half)) || Math.max(0, 10 - (c - half));
+      bub.style.marginLeft = shift + 'px'; bub.style.setProperty('--ax', `calc(50% - ${shift}px)`);
+      bubT = setTimeout(() => bub.classList.remove('on'), ms);
+    };
     const go = (tx, then) => {
       tx = Math.max(8, Math.min(innerWidth - r.w - 8, tx));
       const dist = Math.abs(tx - cur);

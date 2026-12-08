@@ -38,12 +38,13 @@ function lens(role) {
     if (c.dataset.role === role) c.parentNode.scrollLeft = Math.max(0, c.offsetLeft - c.parentNode.offsetLeft - 40);
   });
   document.body.classList.toggle('filtering', role !== 'all');
+  document.body.dataset.role = role;
   marked.forEach(el => el.classList.toggle('hit', role !== 'all' && el.dataset.roles.split(' ').includes(role)));
   const u = new URL(location.href);
   if (role === 'all') u.searchParams.delete('role'); else u.searchParams.set('role', role);
   history.replaceState(null, '', u);
 }
-chips.forEach(c => c.addEventListener('click', () => lens(c.dataset.role)));
+chips.forEach(c => c.addEventListener('click', () => { lens(c.dataset.role); dispatchEvent(new CustomEvent('spf:role', { detail: document.body.dataset.role })); }));
 const preRole = new URLSearchParams(location.search).get('role');
 if (preRole) {
   lens(preRole);
