@@ -1,0 +1,295 @@
+/* 苏鹏飞 · 网页简历（名片版）
+   在 vCard 模版（MIT，codewithsadee）基础上改的样式，原样式在 style.css。 */
+
+:root {
+  --ff-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+body { -webkit-font-smoothing: antialiased; }
+
+/* ---------- 名片栏 ---------- */
+.avatar-box.mono {
+  width: 80px; height: 80px;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.avatar-box.mono span {
+  font-size: 38px; font-weight: 600;
+  background: var(--text-gradient-yellow);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.info-content .name { letter-spacing: 1px; }
+.role-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.role-chips .title { margin: 0; }
+
+/* 手机和窄屏：电话、邮箱不折叠，直接露出来 */
+.sidebar { max-height: 216px; }
+.sidebar.active { max-height: 560px; }
+.quick-contact {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 16px;
+}
+.quick-contact a {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--light-gray);
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+  border-radius: 8px; padding: 6px 10px;
+}
+.quick-contact a svg { width: 14px; height: 14px; color: var(--orange-yellow-crayola); }
+.quick-contact a.pdf { color: var(--smoky-black); background: var(--text-gradient-yellow); border: 0; font-weight: 500; }
+.quick-contact a.pdf svg { color: var(--smoky-black); }
+
+.icon-box svg { width: 16px; height: 16px; }
+.info_more-btn svg { width: 14px; height: 14px; display: block; }
+.info_more-btn span { display: none; }
+
+.pdf-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 12px 0;
+  border-radius: 12px;
+  background: var(--text-gradient-yellow);
+  color: var(--smoky-black);
+  font-size: 14px; font-weight: 600;
+  box-shadow: var(--shadow-3);
+  transition: var(--transition-1);
+}
+.pdf-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.pdf-btn svg { width: 16px; height: 16px; }
+.pdf-note { margin-top: 10px; text-align: center; font-size: 12px; color: var(--light-gray-70); }
+
+/* ---------- 导航：借 v4 的编号写法 ---------- */
+.navbar-link .no {
+  font-family: var(--ff-mono);
+  color: var(--orange-yellow-crayola);
+  margin-right: 4px;
+  font-size: 0.85em;
+}
+.navbar-list { gap: 16px; }
+
+/* ---------- 关于页 ---------- */
+.article-title .no {
+  font-family: var(--ff-mono);
+  font-size: 0.6em;
+  color: var(--orange-yellow-crayola);
+  margin-right: 8px;
+  vertical-align: 0.3em;
+}
+.lead {
+  color: var(--white-2);
+  font-size: 22px; font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.lead em {
+  font-style: normal;
+  background: var(--text-gradient-yellow);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.about-text p { line-height: 1.8; }
+
+.sec-label {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 20px;
+}
+.sec-label .tag {
+  font-family: var(--ff-mono);
+  font-size: 12px; letter-spacing: 1px;
+  color: var(--orange-yellow-crayola);
+}
+
+/* 擅长卡片：编号代替图标，左对齐 */
+.service-item { padding: 22px 22px 20px; }
+.service-content-box { text-align: left; }
+.service-no {
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  color: var(--orange-yellow-crayola);
+  margin-bottom: 8px;
+}
+.service-item-title { font-size: 16px; line-height: 1.5; }
+.service-item-text { line-height: 1.75; }
+
+/* 三个项目入口 */
+.proj-entry { margin-top: 30px; }
+.proj-list { display: grid; gap: 14px; }
+.proj-item {
+  display: block;
+  position: relative;
+  background: var(--border-gradient-onyx);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-2);
+  z-index: 1;
+  transition: var(--transition-1);
+}
+.proj-item::before {
+  content: ""; position: absolute; inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit; z-index: -1;
+}
+.proj-item:hover { transform: translateY(-2px); }
+.proj-item .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.proj-item h4 { color: var(--white-2); font-size: 15px; font-weight: 500; }
+.proj-item .go { font-size: 12px; color: var(--orange-yellow-crayola); font-family: var(--ff-mono); white-space: nowrap; }
+.proj-item .flow {
+  margin-top: 8px;
+  font-size: 13px; line-height: 1.7;
+  color: var(--light-gray-70);
+}
+.proj-item .flow i { font-style: normal; color: var(--orange-yellow-crayola); margin: 0 4px; }
+
+/* 未做的分页 */
+.todo {
+  color: var(--light-gray-70);
+  font-size: 14px;
+  padding: 40px 0;
+  text-align: center;
+  border: 1px dashed var(--jet);
+  border-radius: 14px;
+}
+
+@media (min-width: 580px) {
+  .lead { font-size: 26px; }
+}
+
+@media (min-width: 1024px) {
+  .service-list { grid-template-columns: 1fr 1fr; gap: 20px 25px; }
+  .service-item:last-child { grid-column: 1 / -1; }
+  .proj-list { grid-template-columns: repeat(3, 1fr); }
+  .proj-item .top { flex-direction: column; gap: 4px; }
+}
+
+@media (min-width: 1250px) {
+  .quick-contact { display: none; }
+  .sidebar { max-height: max-content; }
+}
+
+/* ---------- 像素头像（取自 runner.png 第 5 帧，悬停换成挥手） ---------- */
+.avatar-box.px {
+  --z: .5333;
+  width: 80px; height: 80px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: grid; place-items: center;
+}
+.px-me {
+  width: calc(150px * var(--z)); height: calc(150px * var(--z));
+  background: url(runner.png) calc(-915px * var(--z)) calc(-22px * var(--z)) / calc(1760px * var(--z)) calc(250px * var(--z)) no-repeat;
+  image-rendering: pixelated;
+  transform: translateY(calc(10px * var(--z)));
+}
+.avatar-box.px:hover .px-me { background-position-x: calc(-1575px * var(--z)); }
+.real-name { margin: -6px 0 10px; font-size: 13px; color: var(--light-gray-70); letter-spacing: 2px; }
+
+/* ---------- 按岗位看 ---------- */
+.lens {
+  display: flex; align-items: center; gap: 10px;
+  margin: -6px 0 22px;
+  position: sticky; top: 0; z-index: 3;
+  padding: 10px 0;
+  background: var(--eerie-black-2);
+}
+.lens-label { flex: none; font-size: 12px; font-family: var(--ff-mono); color: var(--orange-yellow-crayola); }
+.lens-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.lens-chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  font-size: 13px; color: var(--light-gray);
+  background: var(--onyx); border: 1px solid var(--jet);
+  border-radius: 999px; padding: 6px 12px;
+  transition: var(--transition-1);
+}
+.chip:hover { color: var(--white-2); border-color: hsla(45, 100%, 72%, .5); }
+.chip[aria-pressed="true"] { background: var(--text-gradient-yellow); color: var(--smoky-black); border-color: transparent; font-weight: 600; }
+
+.t { transition: opacity .25s, border-color .25s, box-shadow .25s; }
+body.filtering .t { opacity: .3; }
+body.filtering .t.hit { opacity: 1; }
+
+/* ---------- 02 工作经历 ---------- */
+.jobs .timeline-list { margin-left: 26px; }
+.jobs .timeline-item:not(:last-child) { margin-bottom: 34px; }
+.jobs .timeline-item::after { left: -24px; top: 7px; }
+.jobs .timeline-item:not(:last-child)::before { left: -21px; top: 12px; height: calc(100% + 22px); }
+.job-head { margin-bottom: 8px; }
+.job-head .timeline-item-title { color: var(--white-2); font-size: 16px; line-height: 1.5; margin-bottom: 4px; }
+.job-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+.job-meta b { color: var(--orange-yellow-crayola); font-weight: 500; }
+.job-meta span { color: var(--light-gray-70); font-family: var(--ff-mono); font-size: 12.5px; }
+.job-role { color: var(--light-gray); font-size: 14px; line-height: 1.75; margin-bottom: 12px; }
+.pts { display: grid; gap: 10px; }
+.jobs .pts li {
+  font-size: 14px; line-height: 1.75; color: var(--light-gray);
+  background: var(--onyx); border: 1px solid var(--jet);
+  border-radius: 12px; padding: 12px 14px;
+}
+.jobs .pts li strong { display: block; color: var(--white-2); font-weight: 500; margin-bottom: 2px; }
+body.filtering .jobs .pts li.hit { border-color: hsla(45, 100%, 72%, .55); box-shadow: 0 0 0 3px hsla(45, 100%, 72%, .08); }
+
+/* ---------- 03 项目 ---------- */
+.projs { display: grid; gap: 18px; }
+.pcard-x {
+  position: relative; z-index: 1;
+  background: var(--border-gradient-onyx);
+  border-radius: 16px; padding: 20px;
+  box-shadow: var(--shadow-2);
+}
+.pcard-x::before { content: ""; position: absolute; inset: 1px; background: var(--bg-gradient-jet); border-radius: inherit; z-index: -1; }
+body.filtering .pcard-x.hit { box-shadow: 0 0 0 1px hsla(45, 100%, 72%, .55), var(--shadow-2); }
+.px-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+.px-no {
+  flex: none; display: grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--text-gradient-yellow); color: var(--smoky-black);
+  font-family: var(--ff-mono); font-size: 13px; font-weight: 700;
+}
+.px-head h3 { color: var(--white-2); font-size: 16px; line-height: 1.45; }
+.px-meta { font-size: 12.5px; color: var(--light-gray-70); margin-top: 2px; }
+.pcard-x .flow {
+  font-size: 13px; line-height: 1.8; color: var(--light-gray);
+  background: hsla(45, 100%, 72%, .06); border: 1px dashed hsla(45, 100%, 72%, .25);
+  border-radius: 10px; padding: 8px 12px; margin-bottom: 12px;
+}
+.pcard-x .flow i { font-style: normal; color: var(--orange-yellow-crayola); margin: 0 4px; }
+.pcard-x .pts li {
+  position: relative; padding-left: 16px;
+  font-size: 14px; line-height: 1.75; color: var(--light-gray);
+}
+.pcard-x .pts li::before { content: ""; position: absolute; left: 2px; top: .75em; width: 5px; height: 5px; border-radius: 50%; background: var(--orange-yellow-crayola); }
+.stack, .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack { margin-top: 14px; }
+.stack span, .tags span {
+  font-size: 12px; color: var(--light-gray);
+  background: var(--onyx); border: 1px solid var(--jet);
+  border-radius: 6px; padding: 3px 8px;
+}
+.stack span { font-family: var(--ff-mono); }
+
+/* ---------- 04 技能与教育 ---------- */
+.cap-grid { display: grid; gap: 14px; }
+.cap { background: var(--onyx); border: 1px solid var(--jet); border-radius: 14px; padding: 16px 18px; }
+.cap h4 { color: var(--white-2); font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+.cap .tags span { background: var(--eerie-black-1, #1e1e1f); }
+body.filtering .cap.hit { border-color: hsla(45, 100%, 72%, .55); }
+.edu { margin-top: 30px; }
+.edu .timeline-list { margin-left: 26px; }
+.edu .timeline-item::after { left: -24px; }
+.edu .timeline-item-title { color: var(--white-2); }
+.foot-credit { margin-top: 10px; font-size: 11.5px; color: var(--light-gray-70); text-align: center; opacity: .7; }
+
+@media (min-width: 580px) {
+  .avatar-box.px { --z: .8; width: 120px; height: 120px; }
+  .pcard-x { padding: 24px 26px; }
+}
+@media (min-width: 1024px) {
+  .cap-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1250px) {
+  .avatar-box.px { --z: 1; width: 150px; height: 150px; }
+  .real-name { text-align: center; }
+}
