@@ -147,7 +147,7 @@
       if (!txt) { bubble.classList.remove('on'); return; }
       bubble.textContent = txt; bubble.style.left = rx + 'px'; bubble.style.top = (-runner.h - 2 + ry) + 'px'; bubble.classList.add('on');
     };
-    const setHead = (no, word, big) => { $('.k', head).textContent = `${no} / ${word}`; head.classList.toggle('big', !!big); };
+    const setHead = (no, word, big) => { $('.k', head).textContent = word; head.classList.toggle('big', !!big); };
 
     const wait = ms => new Promise((res, rej) => setTimeout(() => (dead ? rej('skip') : res()), ms));
     const center = n => { const r = n.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
